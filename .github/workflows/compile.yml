@@ -1,0 +1,57 @@
+name: Compile sketches
+
+on: [push, pull_request]
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:nano
+          sketch-paths: |
+            - 00-basics/analog-write
+            - 00-basics/blink
+            - 00-basics/hex-and-binary
+            - 00-basics/led-sequence
+            - 00-basics/loops
+            - 00-basics/read-voltage
+            - 00-basics/reading-strings
+            - 00-basics/serial-input
+            - 00-basics/serial-printing
+            - 00-basics/stepper-example
+            - 01-tilt-switch-leds
+            - 02-dc-motor-uln2003
+            - 03-ultrasonic-warning
+            - 03-ultrasonic-warning/variants/sensor-and-led
+            - 04-heat-warning-fan
+            - 04-heat-warning-fan/variants/stepper-version
+            - 05-rgb-led
+            - 06-led-binary-counter
+            - 07-potentiometer
+            - 07-potentiometer/variants/dimmer
+            - 07-potentiometer/variants/while-loop
+            - 08-buzzers
+            - 08-buzzers/variants/active-buzzer
+            - 08-buzzers/variants/changing-tone
+            - 09-photoresistor-leds
+            - 09-photoresistor-leds/variants/light-buzzer
+            - 10-buttons-and-led
+            - 10-buttons-and-led/variants/pull-up-button
+            - 10-buttons-and-led/variants/toggle-button
+            - 11-light-controlled-servo
+            - 11-light-controlled-servo/variants/type-an-angle
+            - 12-water-sensor-servo
+            - 13-joystick-servo
+            - 13-joystick-servo/variants/joystick-only
+            - 14-shift-register-leds
+            - 15-dht11-lcd
+            - 15-dht11-lcd/variants/serial-only
+          libraries: |
+            - name: LiquidCrystal
+            - name: Servo
+            - name: Stepper
+            - name: DHT sensor library
+            - name: Adafruit Unified Sensor
+            - name: LiquidCrystal I2C
