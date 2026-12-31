@@ -24,6 +24,7 @@ jobs:
             - 01-tilt-switch-leds
             - 02-dc-motor-uln2003
             - 03-ultrasonic-warning
+            - 03-ultrasonic-warning/variants/no-button
             - 03-ultrasonic-warning/variants/sensor-and-led
             - 04-heat-warning-fan
             - 04-heat-warning-fan/variants/stepper-version
@@ -48,6 +49,7 @@ jobs:
             - 14-shift-register-leds
             - 15-dht11-lcd
             - 15-dht11-lcd/variants/serial-only
+            - 18-representation-graphs
           libraries: |
             - name: LiquidCrystal
             - name: Servo

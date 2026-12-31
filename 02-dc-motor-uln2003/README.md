@@ -66,4 +66,4 @@ _Close-up of the ULN2003AN chip._
 
 ![An earlier version of the wiring, with the 9V battery](photos/02-early-wiring.jpg)
 
-_An earlier version of the wiring, with the 9V battery._
+_An earlier version of the wiring, with the 9V battery. A motor drains a 9V quickly, so see [Making a project portable](../README.md#making-a-project-portable) for better options._

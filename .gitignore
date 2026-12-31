@@ -9,3 +9,7 @@ Screenshot*.png
 
 # Arduino build output
 build/
+
+# Original phone photos and videos (large, may contain location)
+*.HEIC
+*.MOV

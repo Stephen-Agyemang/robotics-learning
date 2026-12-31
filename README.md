@@ -1,6 +1,6 @@
 # Robotics Learning Journey
 
-Arduino projects I built while learning robotics, from blinking LEDs to sensor-driven warning systems. Each project has the wiring and a schematic, and all but the two transistor circuits have code. Most have photos, and some cover the mistakes I made along the way, so you can build it yourself and skip the parts that burned my components.
+Arduino projects I built while learning robotics, from blinking LEDs to sensor-driven warning systems. Each project that needs wiring has a wiring guide and a schematic, and all but the two transistor circuits have code. Most have photos, and some cover the mistakes I made along the way, so you can build it yourself and skip the parts that burned my components.
 
 ## Why I made this
 
@@ -17,7 +17,7 @@ If you're just starting too, this repo is for you.
 | 00 | [Basics](00-basics/) | Ten small practice sketches: LEDs, printing, loops, text input | LEDs |
 | 01 | [Tilt Switch LEDs](01-tilt-switch-leds/) | Blinks red when tilted, green when upright | Tilt switch, 2 LEDs |
 | 02 | [DC Motor with ULN2003 and Tilt Switch](02-dc-motor-uln2003/) | Spins a DC fan motor while a tilt switch is upright | DC motor, ULN2003AN, tilt switch |
-| 03 | [Ultrasonic "Back Off" Warning](03-ultrasonic-warning/) | Warns with an LCD message, LED and buzzer when something gets within 10 cm | HC-SR04, 16x2 LCD, LED, active buzzer |
+| 03 | [Ultrasonic "Back Off" Warning](03-ultrasonic-warning/) | Warns with an LCD message, LED and buzzer when something gets within 10 cm, with an on/off button | HC-SR04, 16x2 LCD, LED, active buzzer, push button |
 | 04 | [Heat Warning with Cooling Fan](04-heat-warning-fan/) | Shows temperature and humidity, warns when it's too hot, and turns on a fan | DHT11, I2C 16x2 LCD, DC fan, ULN2003AN |
 | 05 | [RGB LED Color Fade](05-rgb-led/) | Fades one LED through red, green and blue | RGB LED |
 | 06 | [LED Binary Counter](06-led-binary-counter/) | Counts from 0 to 15 in binary | 5 LEDs |
@@ -32,6 +32,7 @@ If you're just starting too, this repo is for you.
 | 15 | [DHT11 with LCD](15-dht11-lcd/) | Shows temperature and humidity | DHT11, 16x2 LCD |
 | 16 | [Transistor Latch](16-transistor-latch/) | Remembers which button was pressed last, with no code | 2 NPN transistors, 2 LEDs, 2 buttons |
 | 17 | [Transistor Blinker with Memory](17-transistor-blinker/) | Buttons start and stop two blinking LEDs, with no code | NPN transistors, 4 LEDs, 2 buttons, capacitor |
+| 18 | [Representation Graphs](18-representation-graphs/) | Draws math curves on the Serial Plotter | Just the board |
 
 **This is just the start.** I'm still learning and building, and I'll keep adding more and more projects here. Next up is a motion sensor build, so check back!
 
@@ -39,7 +40,7 @@ If you're just starting too, this repo is for you.
 
 You don't need everything at once. Start with the first list, build a few projects, then buy parts for the ones you like.
 
-**Start with these** (enough for most of the basics, plus projects 05, 06, 07, 09 and 10):
+**Start with these** (enough for most of the basics, plus projects 05, 06, 07, 09, 10 and 18):
 
 - Arduino Uno or Nano (ATmega328P). I used both, and the pin numbers are the same. The Uno is easier for a first board because the wires plug straight into it.
 - USB cable that fits your board. Make sure it carries data, because some only charge.
@@ -106,6 +107,21 @@ Change one thing at a time, and check that it works before changing the next. If
 - **Never power a motor straight from an Arduino pin.** Use a driver chip such as the ULN2003 or L293D.
 - **Leave VIN empty** unless you're feeding it 7–12V on purpose. Use the 5V pin for 5V.
 
+## Making a project portable
+
+Some of my photos show a 9V battery. It was handy for moving small builds around, but at some point it becomes too small for the setup. A 9V battery doesn't hold much energy and can't supply much current, so each LCD, motor or servo you add makes it struggle sooner. Signs of a weak battery are a dim LCD, a slow motor, or a board that keeps resetting.
+
+If you want a project to be truly portable, think about these first:
+
+- **How much current does it need?** Add up what your parts use. Battery life is roughly the battery's mAh divided by that number. A 9V alkaline holds about 600 mAh at a light load, so a 100 mA project gets 6 hours at the very best, and less in real use.
+- **USB power bank:** the easiest upgrade for most of these projects. It holds far more, recharges, and plugs into the board's USB port. Many power banks switch off when a project draws too little, so test yours first or look for one with a low-current or "always on" mode.
+- **Six AA batteries in a holder:** also 9V, so they can replace the 9V battery, but they last several times longer. Check + and − before connecting, because VIN has no protection against backwards wires.
+- **Motors and servos:** give them their own supply that matches their voltage and can handle their current. Connect its GND to the Arduino's GND.
+- **Wasted energy:** a basic regulator that drops 9V to 5V turns almost half of the battery's energy into heat. Starting from 5V, like a power bank does, avoids that.
+- **Size and weight:** a bigger battery lasts longer, but your project has to carry it.
+
+Use only one power source for the board at a time, and unplug it before changing wires.
+
 ## If you get stuck
 
 Start with [Troubleshooting](TROUBLESHOOTING.md): what to check first, and what to never do.
@@ -114,7 +130,7 @@ I'm still learning, so there may be mistakes in here. If something is confusing 
 
 ## Adding a project
 
-Copy the `_template` folder, rename it (for example `18-my-project`), and rename the `.ino` file to match the folder name. The Arduino IDE requires the sketch name to match its folder.
+Copy the `_template` folder, rename it (for example `19-my-project`), and rename the `.ino` file to match the folder name. The Arduino IDE requires the sketch name to match its folder.
 
 ## Credits
 

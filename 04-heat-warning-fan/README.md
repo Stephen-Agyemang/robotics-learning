@@ -104,4 +104,4 @@ _The I2C backpack on the back of the LCD._
 
 ![Version 1, with the parallel LCD](photos/04-v1-parallel-lcd.jpg)
 
-_Version 1, with the parallel LCD._
+_Version 1, with the parallel LCD, running on a 9V battery. A fan or stepper needs more than a 9V can comfortably give, so see [Making a project portable](../README.md#making-a-project-portable) for better options._

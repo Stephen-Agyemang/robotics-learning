@@ -1,6 +1,6 @@
 # 03 – Ultrasonic "Back Off" Warning
 
-An ultrasonic sensor measures how far away something is. When a person or object gets within 10 cm, the LED changes, the buzzer sounds, and the LCD shows "YOU'RE TOO CLOSE / PLEASE BACK OFF!". Otherwise the LCD shows the live distance in meters.
+An ultrasonic sensor measures how far away something is. When a person or object gets within 10 cm, the LED changes, the buzzer sounds, and the LCD shows "YOU'RE TOO CLOSE / PLEASE BACK OFF!". Otherwise the LCD shows the live distance in meters. A push button turns the whole system on and off.
 
 ## Parts
 
@@ -11,14 +11,16 @@ An ultrasonic sensor measures how far away something is. When a person or object
 - 220Ω resistor (LCD backlight)
 - Red LED + resistor
 - Active buzzer
+- Push button
 - Two breadboards joined by + and − rail jumpers
 
 ## Wiring
 
 | Nano | Connects to |
 |---|---|
-| D12 | Sensor Trig |
-| D11 | Sensor Echo |
+| D12 | Push button (other side to the − rail) |
+| D11 | Sensor Trig |
+| D10 | Sensor Echo |
 | D9 | Buzzer + (longer leg) |
 | D8 | LED short leg, through a resistor (long leg → + rail) |
 | D7 | LCD pin 4 (RS) |
@@ -53,6 +55,8 @@ The LCD's data pins are labeled D4–D7, but they are not the Nano's D4–D7. Fo
 2. Travel time → inches → meters.
 3. Within 0.1 m: the LED switches, the buzzer sounds, and the LCD and Serial Monitor show the warning.
 4. Otherwise: the LCD shows "Distance:" and the value in meters.
+5. Each press of the button switches the system off or back on. While it's off, the sensor stops measuring, the LED and buzzer stay off, and the LCD shows "System Down NOW / Back off still!!".
+6. While it waits between readings, the code checks the button every 10 ms instead of once per loop, so short presses are much less likely to be missed.
 
 ## Challenges and fixes
 
@@ -67,16 +71,37 @@ Something else wrong? See [Troubleshooting](../TROUBLESHOOTING.md).
 
 ## Notes
 
+- The button needs no resistor. `INPUT_PULLUP` uses the Nano's built-in one, so the pin reads 1 normally and 0 when pressed.
 - The LED is wired to the + rail, so `LOW` turns it on. If you wire it D8 → resistor → LED → GND instead, swap `HIGH` and `LOW` in the code.
 - For a passive buzzer, use `tone(buzzerPin, 1000);` and `noTone(buzzerPin);` instead of `digitalWrite`.
+- The 9V battery in the first-version photo was fine for only the sensor and LED. With the LCD and buzzer added, it runs down faster. See [Making a project portable](../README.md#making-a-project-portable) for better options.
 
 ## Other versions
 
 | Sketch | What it does | Drawing |
 |---|---|---|
-| [sensor-and-led](variants/sensor-and-led/) | First version, with only the sensor and LED | [Schematic](variants/sensor-and-led/schematic.svg) |
+| [no-button](variants/no-button/) | The same warning system without the on/off button | [Schematic](variants/no-button/schematic.svg) |
+| [sensor-and-led](variants/sensor-and-led/) | First version, with only the sensor and LED (Trig on D12, Echo on D11) | [Schematic](variants/sensor-and-led/schematic.svg) |
 
 ## Photos
+
+![Too close: the warning on the LCD with the red LED lit](photos/03-button-version-warning.jpg)
+
+_Too close: the warning on the LCD with the red LED lit._
+
+![Nothing too close: the LCD shows the distance](photos/03-button-version-distance.jpg)
+
+_Nothing too close: the LCD shows the distance._
+
+![Switched off with the button](photos/03-button-version-system-off.jpg)
+
+_Switched off with the button._
+
+[Video: turning the system on with the button, then setting off the warning](photos/03-button-demo.mp4)
+
+### Earlier versions
+
+These were taken before I added the button, so the wiring is different.
 
 ![The warning on the LCD with the LED lit](photos/03-final-warning.jpg)
 
